@@ -18,7 +18,17 @@ var ONET_THEMES = {
       { id: 'chick', emoji: '🐥', name: 'Ayam' },
       { id: 'monkey', emoji: '🐵', name: 'Monyet' },
       { id: 'elephant', emoji: '🐘', name: 'Gajah' },
-      { id: 'bear', emoji: '🐻', name: 'Beruang' }
+      { id: 'bear', emoji: '🐻', name: 'Beruang' },
+      { id: 'tiger', emoji: '🐯', name: 'Harimau' },
+      { id: 'giraffe', emoji: '🦒', name: 'Jerapah' },
+      { id: 'koala', emoji: '🐨', name: 'Koala' },
+      { id: 'penguin', emoji: '🐧', name: 'Penguin' },
+      { id: 'zebra', emoji: '🦓', name: 'Zebra' },
+      { id: 'cow', emoji: '🐮', name: 'Sapi' },
+      { id: 'horse', emoji: '🐴', name: 'Kuda' },
+      { id: 'turtle', emoji: '🐢', name: 'Kura-kura' },
+      { id: 'octopus', emoji: '🐙', name: 'Gurita' },
+      { id: 'dolphin', emoji: '🐬', name: 'Lumba-lumba' }
     ]
   },
   fruits: {
@@ -34,7 +44,17 @@ var ONET_THEMES = {
       { id: 'cherry', emoji: '🍒', name: 'Ceri' },
       { id: 'pineapple', emoji: '🍍', name: 'Nanas' },
       { id: 'pear', emoji: '🍐', name: 'Pir' },
-      { id: 'mango', emoji: '🥭', name: 'Mangga' }
+      { id: 'mango', emoji: '🥭', name: 'Mangga' },
+      { id: 'avocado', emoji: '🥑', name: 'Alpukat' },
+      { id: 'melon', emoji: '🍈', name: 'Melon' },
+      { id: 'peach', emoji: '🍑', name: 'Persik' },
+      { id: 'lemon', emoji: '🍋', name: 'Lemon' },
+      { id: 'kiwi', emoji: '🥝', name: 'Kiwi' },
+      { id: 'coconut', emoji: '🥥', name: 'Kelapa' },
+      { id: 'corn', emoji: '🌽', name: 'Jagung' },
+      { id: 'carrot', emoji: '🥕', name: 'Wortel' },
+      { id: 'tomato', emoji: '🍅', name: 'Tomat' },
+      { id: 'broccoli', emoji: '🥦', name: 'Brokoli' }
     ]
   },
   vehicles: {
@@ -50,7 +70,17 @@ var ONET_THEMES = {
       { id: 'copter', emoji: '🚁', name: 'Helikopter' },
       { id: 'tractor', emoji: '🚜', name: 'Traktor' },
       { id: 'fire', emoji: '🚒', name: 'Pemadam' },
-      { id: 'police', emoji: '🚓', name: 'Polisi' }
+      { id: 'police', emoji: '🚓', name: 'Polisi' },
+      { id: 'ambulance', emoji: '🚑', name: 'Ambulans' },
+      { id: 'taxi', emoji: '🚕', name: 'Taksi' },
+      { id: 'bike', emoji: '🚲', name: 'Sepeda' },
+      { id: 'motorcycle', emoji: '🏍️', name: 'Motor' },
+      { id: 'truck', emoji: '🚚', name: 'Truk' },
+      { id: 'scooter', emoji: '🛴', name: 'Skuter' },
+      { id: 'balloon', emoji: '🎈', name: 'Balon Udara' },
+      { id: 'submarine', emoji: '🤿', name: 'Kapal Selam' },
+      { id: 'ufo', emoji: '🛸', name: 'UFO' },
+      { id: 'mixer', emoji: '🚛', name: 'Truk Molen' }
     ]
   }
 };
@@ -114,8 +144,11 @@ function initOnetBoard(rows, cols) {
   var items = theme.items.slice();
   items = (typeof shuffleArray === 'function') ? shuffleArray(items) : items.sort(function() { return 0.5 - Math.random(); });
 
-  // Pick required unique items (totalPairs)
-  var pickedItems = items.slice(0, onetState.totalPairs);
+  // Pick required unique items (totalPairs). If pool has fewer items, cycle it safely.
+  var pickedItems = [];
+  for (var p = 0; p < onetState.totalPairs; p++) {
+    pickedItems.push(items[p % items.length]);
+  }
   var deck = [];
   pickedItems.forEach(function(item) {
     deck.push(Object.assign({}, item));
@@ -159,6 +192,11 @@ function setOnetTheme(key) {
     if (typeof playTonePop === 'function') playTonePop();
     initOnetBoard(onetState.rows, onetState.cols);
   }
+}
+
+function setOnetBoardSize(rows, cols) {
+  if (typeof playTonePop === 'function') playTonePop();
+  initOnetBoard(rows, cols);
 }
 
 // ---------------------------------------------------------
@@ -504,13 +542,21 @@ function renderOnetUI() {
   container.innerHTML = `
     <div style="flex:1; display:flex; flex-direction:column; gap:10px; max-width:480px; margin:0 auto; width:100%;">
       <!-- Control & Theme Bar -->
-      <div style="display:flex; justify-content:space-between; align-items:center; background:#FFF; padding:8px 12px; border-radius:18px; border:2px solid #FFE082; box-shadow:0 2px 6px rgba(0,0,0,0.05);">
+      <div style="display:flex; justify-content:space-between; align-items:center; background:#FFF; padding:8px 12px; border-radius:18px; border:2px solid #FFE082; box-shadow:0 2px 6px rgba(0,0,0,0.05); flex-wrap:wrap; gap:6px;">
         <div style="display:flex; align-items:center; gap:6px;">
           <span style="font-size:20px;">${theme.icon}</span>
           <select id="onet-theme-select" style="background:#FFF8E1; border:2px solid #FFB74D; border-radius:12px; padding:4px 8px; font-size:13px; font-weight:800; color:#E65100; cursor:pointer;" onchange="setOnetTheme(this.value)">
             <option value="animals" ${onetState.themeKey === 'animals' ? 'selected' : ''}>🦁 Satwa</option>
             <option value="fruits" ${onetState.themeKey === 'fruits' ? 'selected' : ''}>🍎 Buah</option>
             <option value="vehicles" ${onetState.themeKey === 'vehicles' ? 'selected' : ''}>🚗 Kendaraan</option>
+          </select>
+
+          <!-- Board Size Selector -->
+          <select id="onet-size-select" style="background:#E8F5E9; border:2px solid #81C784; border-radius:12px; padding:4px 8px; font-size:13px; font-weight:800; color:#2E7D32; cursor:pointer;" onchange="var p=this.value.split('x'); setOnetBoardSize(parseInt(p[0]), parseInt(p[1]))">
+            <option value="4x4" ${onetState.rows === 4 && onetState.cols === 4 ? 'selected' : ''}>🟢 4x4 (16 Kartu)</option>
+            <option value="4x6" ${onetState.rows === 4 && onetState.cols === 6 ? 'selected' : ''}>🟡 4x6 (24 Kartu)</option>
+            <option value="5x6" ${onetState.rows === 5 && onetState.cols === 6 ? 'selected' : ''}>🟠 5x6 (30 Kartu)</option>
+            <option value="6x6" ${onetState.rows === 6 && onetState.cols === 6 ? 'selected' : ''}>🔥 6x6 (36 Kartu!)</option>
           </select>
         </div>
         <div style="display:flex; gap:6px;">

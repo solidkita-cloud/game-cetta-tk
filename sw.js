@@ -1,9 +1,9 @@
 // =========================================================
-// SERVICE WORKER - OFFLINE CACHE UNTUK HP & TABLET (V18)
+// SERVICE WORKER - OFFLINE CACHE UNTUK HP & TABLET (V19)
 // Network-First with Cache Fallback for instant updates & offline play
 // =========================================================
 
-const CACHE_NAME = 'cetta-tk-offline-v18';
+const CACHE_NAME = 'cetta-tk-offline-v19';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
