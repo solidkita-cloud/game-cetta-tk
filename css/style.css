@@ -1235,6 +1235,100 @@ button, .squish-btn, .landmark-card {
   color: #B71C1C !important;
 }
 
+/* ========================================================= */
+/* KOTAK INGATAN AJAIB (CHIMP SEQUENCE MEMORY)               */
+/* ========================================================= */
+.seq-grid-tile {
+  position: relative;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  user-select: none;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+  transition: transform 0.15s ease, background 0.2s, border-color 0.2s;
+  width: 100%;
+  height: 100%;
+}
+
+.seq-grid-tile:active {
+  transform: scale(0.93);
+}
+
+.seq-tile-correct {
+  animation: bounce 0.4s ease;
+  box-shadow: 0 0 14px rgba(76, 175, 80, 0.5) !important;
+}
+
+.seq-tile-wrong {
+  animation: shake 0.4s ease;
+  background: #FFCDD2 !important;
+  border-color: #E57373 !important;
+}
+
+.seq-tile-matched {
+  box-shadow: 0 0 12px rgba(76, 175, 80, 0.4);
+}
+
+/* ========================================================= */
+/* CETTA ONET (SAMBUNG KARTU KEMBAR / TILE CONNECT)          */
+/* ========================================================= */
+.onet-tile {
+  background: #FFFFFF;
+  border: 2.5px solid #E0E0E0;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  user-select: none;
+  box-shadow: 0 4px 0 rgba(0,0,0,0.08);
+  transition: transform 0.15s ease, border-color 0.2s, box-shadow 0.2s;
+  width: 100%;
+  height: 100%;
+}
+
+.onet-tile:active {
+  transform: scale(0.92);
+}
+
+.onet-tile-selected {
+  border-color: #FF9800 !important;
+  background: #FFF3E0 !important;
+  transform: scale(1.08);
+  box-shadow: 0 0 14px rgba(255, 152, 0, 0.6);
+  z-index: 20;
+}
+
+.onet-tile-hinted {
+  animation: pulseGlow 1.2s infinite;
+  border-color: #FFD54F !important;
+  background: #FFFDE7 !important;
+}
+
+.onet-tile-matched {
+  animation: popBoom 0.35s ease forwards;
+  box-shadow: 0 0 16px rgba(76, 175, 80, 0.6) !important;
+  border-color: #4CAF50 !important;
+}
+
+.onet-tile-blocked {
+  animation: shake 0.4s ease;
+  background: #FFCDD2 !important;
+  border-color: #E57373 !important;
+}
+
+.onet-glow-line {
+  filter: drop-shadow(0 0 8px #FFD54F);
+}
+
+.onet-cell-empty {
+  pointer-events: none;
+  width: 100%;
+  height: 100%;
+}
+
 
 
 

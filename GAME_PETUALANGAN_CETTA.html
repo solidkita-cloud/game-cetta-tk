@@ -15,8 +15,8 @@
   <link rel="icon" type="image/png" href="icons/icon-192.png">
   <link rel="apple-touch-icon" href="icons/icon-192.png">
 
-  <link rel="stylesheet" href="css/style.css?v=17.0">
-  <link rel="stylesheet" href="css/animations.css?v=17.0">
+  <link rel="stylesheet" href="css/style.css?v=18.0">
+  <link rel="stylesheet" href="css/animations.css?v=18.0">
 </head>
 <body>
 
@@ -252,6 +252,20 @@
           <div class="landmark-count" style="color:#0288D1;">Cari Benda Sembunyi</div>
         </div>
 
+        <!-- New Wahana: Kotak Ingatan Ajaib (Chimp Memory Test) -->
+        <div class="landmark-card" data-zone="game" style="background:#FFF9C4; border:2.5px solid #FBC02D;" onclick="openSequenceMemoryStudio()">
+          <div class="landmark-icon">🔢✨</div>
+          <div class="landmark-title" style="color:#E65100;">Kotak Ingatan</div>
+          <div class="landmark-count" style="color:#F57C00;">Urutan Angka Ajaib</div>
+        </div>
+
+        <!-- New Wahana: Cetta Onet (Tile Connect) -->
+        <div class="landmark-card" data-zone="game" style="background:#E8F5E9; border:2.5px solid #4CAF50;" onclick="openOnetStudio()">
+          <div class="landmark-icon">🀄🐾</div>
+          <div class="landmark-title" style="color:#2E7D32;">Cetta Onet</div>
+          <div class="landmark-count" style="color:#388E3C;">Sambung Kartu Kembar</div>
+        </div>
+
         <!-- New Wahana: Dongeng Kiko Sahabat Alam -->
         <div class="landmark-card" data-zone="kreatif" style="background:#E1F5FE; border:2.5px solid #29B6F6;" onclick="startStoryBook()">
           <div class="landmark-icon">🌧️</div>
@@ -331,8 +345,8 @@
         <button class="squish-btn btn-primary" style="flex:1; max-width:220px; background:linear-gradient(180deg, #FF5252, #D32F2F); border-color:#B71C1C; padding:12px 8px; font-size:14px;" onclick="startVsBattle()">
           🤖 vs Bot Kiko
         </button>
-        <button class="squish-btn btn-primary" style="flex:1; max-width:240px; background:linear-gradient(180deg, #FF9800, #F57C00); border-color:#E65100; padding:12px 8px; font-size:14px;" onclick="startPvpDuelBattle()">
-          ⚔️ Anak vs Anak (1 Layar!)
+        <button class="squish-btn btn-primary" style="flex:1; max-width:240px; background:linear-gradient(180deg, #FF9800, #F57C00); border-color:#E65100; padding:12px 8px; font-size:14px;" onclick="openPvpDeviceModal()">
+          ⚔️ Anak vs Anak (Pilih Layar!)
         </button>
       </div>
 
@@ -444,71 +458,12 @@
     </div>
 
     <!-- ======================================================= -->
-    <!-- SCENE 4B: DUEL ANAK VS ANAK (SPLIT-SCREEN 180° 1 LAYAR) -->
+    <!-- SCENE 4B: DUEL ANAK VS ANAK (PVP MULTI-DEVICE)          -->
     <!-- ======================================================= -->
     <div id="scene-pvp-duel" class="scene-view">
-      
-      <!-- PLAYER 2 ZONE (TOP, ROTATED 180° FOR OPPOSITE PLAYER) -->
-      <div class="pvp-duel-zone pvp-p2-flipped">
-        <div style="display:flex; justify-content:space-between; align-items:center;">
-          <div style="display:flex; align-items:center; gap:6px;">
-            <span style="font-size:24px;">🐱</span>
-            <div>
-              <div style="font-size:13px; font-weight:900; color:#E65100;">Tim Miko (Pemain 2)</div>
-              <div id="pvp-p2-status" style="font-size:11px; font-weight:700; color:#F57C00;">Siap menjawab!</div>
-            </div>
-          </div>
-          <div style="background:#FFF; padding:4px 12px; border-radius:14px; border:2px solid #FFB74D; font-size:16px; font-weight:900; color:#E65100;">
-            Skor: <span id="pvp-p2-score">0</span>
-          </div>
-        </div>
-
-        <div id="pvp-p2-question" style="background:#FFF; border-radius:16px; padding:8px 12px; font-size:16px; font-weight:800; color:#3E2723; text-align:center; border:2px solid #FFE082; box-shadow:0 2px 6px rgba(0,0,0,0.05);">
-          Siap bertanding...
-        </div>
-
-        <div id="pvp-p2-grid" class="pvp-ans-grid">
-          <!-- Dynamically populated by arena.js -->
-        </div>
+      <div id="pvp-duel-stage-container" style="flex:1; display:flex; flex-direction:column; min-height:0; height:100%; width:100%; position:relative; overflow:hidden;">
+        <!-- Dynamically populated by js/arena.js according to deviceMode ('phone', 'tablet', 'laptop') -->
       </div>
-
-      <!-- CENTER DIVIDER STRIP -->
-      <div class="pvp-center-bar">
-        <button class="squish-btn" style="background:#FF5252; color:#FFF; font-size:11px; padding:4px 10px; border-radius:12px; min-height:30px; min-width:30px;" onclick="exitPvpDuelToMap()">
-          ⬅️ Keluar
-        </button>
-        <div style="font-size:13px; font-weight:900; letter-spacing:0.5px;">
-          ⚔️ RONDE <span id="pvp-round-num">1 / 5</span>
-        </div>
-        <button class="squish-btn" style="background:#FFD54F; color:#3E2723; font-size:11px; padding:4px 10px; border-radius:12px; min-height:30px; min-width:30px;" onclick="speakPvpQuestion()">
-          🔊 Baca Soal
-        </button>
-      </div>
-
-      <!-- PLAYER 1 ZONE (BOTTOM, NORMAL 0°) -->
-      <div class="pvp-duel-zone pvp-p1-normal">
-        <div style="display:flex; justify-content:space-between; align-items:center;">
-          <div style="display:flex; align-items:center; gap:6px;">
-            <span style="font-size:24px;">🐼</span>
-            <div>
-              <div style="font-size:13px; font-weight:900; color:#1B5E20;">Tim Pandi (Pemain 1)</div>
-              <div id="pvp-p1-status" style="font-size:11px; font-weight:700; color:#388E3C;">Siap menjawab!</div>
-            </div>
-          </div>
-          <div style="background:#FFF; padding:4px 12px; border-radius:14px; border:2px solid #81C784; font-size:16px; font-weight:900; color:#2E7D32;">
-            Skor: <span id="pvp-p1-score">0</span>
-          </div>
-        </div>
-
-        <div id="pvp-p1-question" style="background:#FFF; border-radius:16px; padding:8px 12px; font-size:16px; font-weight:800; color:#1B5E20; text-align:center; border:2px solid #A5D6A7; box-shadow:0 2px 6px rgba(0,0,0,0.05);">
-          Siap bertanding...
-        </div>
-
-        <div id="pvp-p1-grid" class="pvp-ans-grid">
-          <!-- Dynamically populated by arena.js -->
-        </div>
-      </div>
-
     </div>
 
     <!-- ======================================================= -->
@@ -948,6 +903,52 @@
     </div>
 
     <!-- ======================================================= -->
+    <!-- SCENE 21: KOTAK INGATAN AJAIB (CHIMP SEQUENCE MEMORY)   -->
+    <!-- ======================================================= -->
+    <div id="scene-chimp-memory" class="scene-view" style="background:#FFFDE7;">
+      <div class="game-header" style="background:rgba(255,253,231,0.95); border-color:rgba(0,0,0,0.06);">
+        <div class="header-left">
+          <button class="squish-btn btn-icon" onclick="exitSequenceMemoryToMap()" title="Kembali ke Peta">🗺️</button>
+          <span style="font-weight:800; font-size:16px; color:#E65100;">🔢 Kotak Ingatan Ajaib</span>
+        </div>
+        <div class="header-right">
+          <div class="squish-btn btn-star-badge" onclick="openProfileProgressModal()" title="Buka Rapor Progres">
+            ⭐ <span class="hud-stars-clone">18</span>
+          </div>
+        </div>
+      </div>
+
+      <div style="padding:10px 16px 20px; flex:1; display:flex; flex-direction:column; overflow-y:auto; -webkit-overflow-scrolling:touch;">
+        <div id="seq-stage-container">
+          <!-- Dynamically populated by js/chimp-memory.js -->
+        </div>
+      </div>
+    </div>
+
+    <!-- ======================================================= -->
+    <!-- SCENE 22: CETTA ONET (SAMBUNG KARTU KEMBAR)             -->
+    <!-- ======================================================= -->
+    <div id="scene-onet" class="scene-view" style="background:#E8F5E9;">
+      <div class="game-header" style="background:rgba(232,245,233,0.95); border-color:rgba(0,0,0,0.06);">
+        <div class="header-left">
+          <button class="squish-btn btn-icon" onclick="exitOnetToMap()" title="Kembali ke Peta">🗺️</button>
+          <span style="font-weight:800; font-size:16px; color:#2E7D32;">🀄 Cetta Onet Sambung</span>
+        </div>
+        <div class="header-right">
+          <div class="squish-btn btn-star-badge" onclick="openProfileProgressModal()" title="Buka Rapor Progres">
+            ⭐ <span class="hud-stars-clone">18</span>
+          </div>
+        </div>
+      </div>
+
+      <div style="padding:10px 16px 20px; flex:1; display:flex; flex-direction:column; overflow-y:auto; -webkit-overflow-scrolling:touch;">
+        <div id="onet-stage-container">
+          <!-- Dynamically populated by js/onet.js -->
+        </div>
+      </div>
+    </div>
+
+    <!-- ======================================================= -->
     <!-- MASCOT DIALOGUE BOTTOM BAR (SHARED ACROSS ALL SCENES)   -->
     <!-- ======================================================= -->
     <div class="mascot-bottom-bar">
@@ -1007,6 +1008,45 @@
         <div style="display:flex; gap:12px; justify-content:center; margin-top:8px; flex-wrap:wrap;">
           <button class="squish-btn btn-pill" style="background:#E1F5FE; color:#0288D1; font-weight:800; padding:12px 20px; font-size:16px;" onclick="replayCurrentWahana()">Main Lagi 🔄</button>
           <button class="squish-btn btn-primary btn-pill" style="padding:12px 20px; font-size:16px;" onclick="exitWahanaToMap()">Peta Wahana 🗺️</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal: Pilih Mode Perangkat Duel PvP -->
+    <div id="modal-pvp-device" class="game-modal-overlay" onclick="if(event.target === this) closePvpDeviceModal()">
+      <div class="game-modal-card" style="position:relative; max-width:440px;">
+        <button onclick="closePvpDeviceModal()" style="position:absolute; top:12px; right:12px; width:36px; height:36px; border-radius:50%; background:#FF5252; color:#FFF; font-size:18px; font-weight:900; border:none; cursor:pointer; box-shadow:0 2px 6px rgba(0,0,0,0.2); display:flex; align-items:center; justify-content:center;">✕</button>
+        <div style="font-size:52px; animation:bounce 1.5s infinite;">⚔️ 🎮</div>
+        <h2 style="font-size:22px; color:#E65100; margin:6px 0;">Duel 2 Anak (PvP)</h2>
+        <p style="font-size:14px; color:#4E342E; margin:0 0 16px; font-weight:700;">Mau main di layar apa nih? Pilih tampilan yang paling nyaman:</p>
+        
+        <div style="display:flex; flex-direction:column; gap:10px; text-align:left;">
+          <!-- Option HP -->
+          <div id="btn-pvp-device-phone" class="squish-btn" style="background:#FFF; border:2.5px solid #E0E0E0; border-radius:18px; padding:12px 14px; display:flex; align-items:center; gap:12px; cursor:pointer; box-shadow:0 3px 6px rgba(0,0,0,0.06);" onclick="selectPvpDeviceAndStart('phone')">
+            <div style="font-size:32px;">📱</div>
+            <div style="flex:1;">
+              <div style="font-size:16px; font-weight:900; color:#2E7D32;">Mode HP (Gantian Giliran) ⭐</div>
+              <div style="font-size:12px; color:#555; font-weight:600;">Layar penuh 100%, tombol besar, oper HP bergantian tanpa rebutan jari!</div>
+            </div>
+          </div>
+
+          <!-- Option Tablet -->
+          <div id="btn-pvp-device-tablet" class="squish-btn" style="background:#FFF; border:2.5px solid #E0E0E0; border-radius:18px; padding:12px 14px; display:flex; align-items:center; gap:12px; cursor:pointer; box-shadow:0 3px 6px rgba(0,0,0,0.06);" onclick="selectPvpDeviceAndStart('tablet')">
+            <div style="font-size:32px;">📟</div>
+            <div style="flex:1;">
+              <div style="font-size:16px; font-weight:900; color:#E65100;">Mode Tablet (Meja Berhadapan 180°)</div>
+              <div style="font-size:12px; color:#555; font-weight:600;">Layar 10-12 inci ditaruh di meja, 2 anak menjawab serentak berhadapan.</div>
+            </div>
+          </div>
+
+          <!-- Option Laptop -->
+          <div id="btn-pvp-device-laptop" class="squish-btn" style="background:#FFF; border:2.5px solid #E0E0E0; border-radius:18px; padding:12px 14px; display:flex; align-items:center; gap:12px; cursor:pointer; box-shadow:0 3px 6px rgba(0,0,0,0.06);" onclick="selectPvpDeviceAndStart('laptop')">
+            <div style="font-size:32px;">💻</div>
+            <div style="flex:1;">
+              <div style="font-size:16px; font-weight:900; color:#1565C0;">Mode Laptop (Berdampingan + Keyboard)</div>
+              <div style="font-size:12px; color:#555; font-weight:600;">Duduk sebelahan di depan laptop. Pemain 1 pakai 1,2,3,4 & Pemain 2 pakai 7,8,9,0!</div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -1408,31 +1448,33 @@
   <div id="print-target-paper"></div>
 
   <!-- JavaScript Modular Scripts with Cache-Buster -->
-  <script src="js/data.js?v=17.0"></script>
-  <script src="js/audio.js?v=17.0"></script>
-  <script src="js/state.js?v=17.0"></script>
-  <script src="js/profile.js?v=17.0"></script>
-  <script src="js/parental-gate.js?v=17.0"></script>
-  <script src="js/stages.js?v=17.0"></script>
-  <script src="js/arena.js?v=17.0"></script>
-  <script src="js/tracing.js?v=17.0"></script>
-  <script src="js/story.js?v=17.0"></script>
-  <script src="js/music.js?v=17.0"></script>
-  <script src="js/habits.js?v=17.0"></script>
-  <script src="js/garden.js?v=17.0"></script>
-  <script src="js/print-sheet.js?v=17.0"></script>
-  <script src="js/screentime.js?v=17.0"></script>
-  <script src="js/math-ops.js?v=17.0"></script>
-  <script src="js/clock.js?v=17.0"></script>
-  <script src="js/english.js?v=17.0"></script>
-  <script src="js/science.js?v=17.0"></script>
-  <script src="js/empathy.js?v=17.0"></script>
-  <script src="js/puzzle.js?v=17.0"></script>
-  <script src="js/xox.js?v=17.0"></script>
-  <script src="js/memory.js?v=17.0"></script>
-  <script src="js/catcher.js?v=17.0"></script>
-  <script src="js/detective.js?v=17.0"></script>
-  <script src="js/app.js?v=17.0"></script>
+  <script src="js/data.js?v=18.0"></script>
+  <script src="js/audio.js?v=18.0"></script>
+  <script src="js/state.js?v=18.0"></script>
+  <script src="js/profile.js?v=18.0"></script>
+  <script src="js/parental-gate.js?v=18.0"></script>
+  <script src="js/stages.js?v=18.0"></script>
+  <script src="js/arena.js?v=18.0"></script>
+  <script src="js/tracing.js?v=18.0"></script>
+  <script src="js/story.js?v=18.0"></script>
+  <script src="js/music.js?v=18.0"></script>
+  <script src="js/habits.js?v=18.0"></script>
+  <script src="js/garden.js?v=18.0"></script>
+  <script src="js/print-sheet.js?v=18.0"></script>
+  <script src="js/screentime.js?v=18.0"></script>
+  <script src="js/math-ops.js?v=18.0"></script>
+  <script src="js/clock.js?v=18.0"></script>
+  <script src="js/english.js?v=18.0"></script>
+  <script src="js/science.js?v=18.0"></script>
+  <script src="js/empathy.js?v=18.0"></script>
+  <script src="js/puzzle.js?v=18.0"></script>
+  <script src="js/xox.js?v=18.0"></script>
+  <script src="js/memory.js?v=18.0"></script>
+  <script src="js/catcher.js?v=18.0"></script>
+  <script src="js/detective.js?v=18.0"></script>
+  <script src="js/chimp-memory.js?v=18.0"></script>
+  <script src="js/onet.js?v=18.0"></script>
+  <script src="js/app.js?v=18.0"></script>
 
   <!-- PWA Install & Service Worker Registration Script -->
   <script>
